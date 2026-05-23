@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartoon Joke Generator - TikTok Creator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <!-- Google Fonts for modern design and bold comic subtitles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">🎬</span>
+                <h1>Gerador de Anedotas Cartoon</h1>
+                <span class="badge">TikTok 9:16</span>
+            </div>
+            <p>Escreve a tua anedota, escolhe as tuas personagens e exporta um vídeo animado pronto para o TikTok!</p>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="app-workspace">
+            
+            <!-- Left Side: Controls & Editor -->
+            <section class="editor-section">
+                <!-- Tabs Header -->
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="timeline">💬 Diálogo</button>
+                    <button class="tab-btn" data-tab="characters">👥 Personagens (<span id="char-count">2</span>)</button>
+                    <button class="tab-btn" data-tab="storybank">🎤 Gravador & Banco</button>
+                    <button class="tab-btn" data-tab="settings">⚙️ Definições</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="tab-contents">
+                    
+                    <!-- Tab 1: Dialogue Editor -->
+                    <div class="tab-content active" id="tab-timeline">
+                        <div class="section-title">
+                            <h3>Timeline da Anedota</h3>
+                            <button id="add-dialogue-btn" class="btn btn-secondary btn-sm">+ Adicionar Linha</button>
+                        </div>
+                        
+                        <div id="dialogue-list" class="dialogue-list">
+                            <!-- Dialogue lines will be dynamically inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Character Management -->
+                    <div class="tab-content" id="tab-characters">
+                        <div class="section-title">
+                            <h3>Gestão de Personagens</h3>
+                            <button id="add-character-btn" class="btn btn-secondary btn-sm">+ Nova Personagem</button>
+                        </div>
+                        <p class="section-help">Podes ter até 6 personagens na tua história. Cada uma terá o seu estilo e tom de voz.</p>
+                        
+                        <div id="characters-list" class="characters-list">
+                            <!-- Characters will be dynamically inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Settings -->
+                    <div class="tab-content" id="tab-settings">
+                        <h3>Configurações do Vídeo</h3>
+                        
+                        <div class="settings-group">
+                            <label for="video-bg">Cenário de Fundo</label>
+                            <select id="video-bg" class="form-control">
+                                <option value="street">Rua da Cidade (Desenho)</option>
+                                <option value="classroom">Sala de Aula</option>
+                                <option value="livingroom">Sala de Estar</option>
+                                <option value="neon">Gradiente Neon (Estilo TikTok)</option>
+                                <option value="solid">Cor Sólida (Verde Chroma Key)</option>
+                            </select>
+                        </div>
+
+                        <div class="settings-group" id="chroma-key-color-group" style="display: none;">
+                            <label for="chroma-color">Cor do Chroma Key</label>
+                            <input type="color" id="chroma-color" value="#00ff00" class="form-control color-picker">
+                        </div>
+
+                        <div class="settings-group">
+                            <label for="audio-volume">Volume dos Efeitos Sonoros</label>
+                            <div class="slider-container">
+                                <input type="range" id="audio-volume" min="0" max="100" value="80" class="form-slider">
+                                <span id="volume-val">80%</span>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <label for="bg-music">Música de Fundo</label>
+                            <select id="bg-music" class="form-control">
+                                <option value="none">Nenhuma</option>
+                                <option value="comedy_loop">Comédia Rítmica (Sintetizada)</option>
+                                <option value="lofi_loop">Beat Lofi Suave (Sintetizado)</option>
+                            </select>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>💡 Dica para o TikTok:</h4>
+                            <p>Usa a opção de <strong>Chroma Key</strong> (Fundo Verde) para exportar os teus bonecos animados e depois junta qualquer vídeo de fundo no próprio editor do TikTok!</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Voice Recorder & Story Bank -->
+                    <div class="tab-content" id="tab-storybank">
+                        <div class="section-title">
+                            <h3>Gravador de Voz & Transcrição</h3>
+                            <span id="speech-status" class="recording-status-badge">Pronto</span>
+                        </div>
+                        
+                        <p class="section-help">Grava a tua anedota falando ao microfone. O texto será transcrevido em tempo real em Português.</p>
+                        
+                        <div class="recorder-panel">
+                            <div class="recorder-controls">
+                                <button id="btn-record-voice" class="record-mic-btn" title="Iniciar Gravação">
+                                    <span class="mic-icon">🎤</span>
+                                </button>
+                                <div class="voice-wave-container" id="voice-wave" style="display: none;">
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="speech-joke-title" class="form-label font-weight-bold">Título da História</label>
+                                <input type="text" id="speech-joke-title" class="form-control" placeholder="Dá um título engraçado...">
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="speech-transcript" class="form-label font-weight-bold">Texto Transcrevido</label>
+                                <textarea id="speech-transcript" class="form-control transcript-textarea" placeholder="O texto da tua voz aparecerá aqui e podes editá-lo à vontade antes de guardar..." rows="4"></textarea>
+                            </div>
+                            
+                            <div class="recorder-actions">
+                                <button id="btn-save-joke" class="btn btn-primary" disabled>💾 Guardar no Banco</button>
+                                <button id="btn-clear-transcript" class="btn btn-secondary">🧹 Limpar</button>
+                            </div>
+                        </div>
+
+                        <hr class="section-divider">
+
+                        <div class="section-title mt-4">
+                            <h3>O Teu Banco de Histórias (<span id="joke-bank-count">0</span>)</h3>
+                            <div class="db-actions">
+                                <button id="btn-export-db" class="btn btn-secondary btn-sm" title="Descarregar backup em JSON">📤 Exportar</button>
+                                <button id="btn-import-db" class="btn btn-secondary btn-sm" title="Importar ficheiro JSON">📥 Importar</button>
+                                <input type="file" id="import-db-file" style="display: none;" accept=".json">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <input type="text" id="joke-bank-search" class="form-control" placeholder="🔍 Procurar nas tuas histórias...">
+                        </div>
+                        
+                        <div id="joke-bank-list" class="joke-bank-list">
+                            <!-- Saved jokes will be populated here -->
+                            <div class="empty-bank-message">
+                                📭 O teu banco está vazio. Grava a tua primeira história acima!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Mobile Mockup Preview -->
+            <section class="preview-section">
+                <div class="mobile-frame-container">
+                    <div class="mobile-frame">
+                        <div class="screen-notch"></div>
+                        <div class="screen-content">
+                            <!-- Visual Canvas -->
+                            <canvas id="preview-canvas" width="1080" height="1920"></canvas>
+                            
+                            <!-- Overlay States -->
+                            <div id="canvas-overlay" class="canvas-overlay">
+                                <div class="play-overlay-btn" id="overlay-play-btn">
+                                    <span class="play-icon">▶</span>
+                                </div>
+                            </div>
+
+                            <!-- Export Progress Overlay -->
+                            <div id="export-overlay" class="export-overlay" style="display: none;">
+                                <div class="export-progress-card">
+                                    <div class="spinner"></div>
+                                    <h3>A Exportar Vídeo...</h3>
+                                    <p>Por favor, não feches a página.</p>
+                                    <div class="progress-bar-container">
+                                        <div id="export-progress" class="progress-bar-fill" style="width: 0%;"></div>
+                                    </div>
+                                    <span id="export-percent">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video Controls Bar -->
+                <div class="preview-controls">
+                    <button id="btn-play" class="btn btn-primary">▶ Reproduzir</button>
+                    <button id="btn-stop" class="btn btn-danger" disabled>⏹ Parar</button>
+                    <button id="btn-export" class="btn btn-success">📥 Exportar Vídeo</button>
+                </div>
+                <div class="export-notes">
+                    <p>O vídeo será guardado em formato <strong>WebM</strong> de alta qualidade, pronto para carregar no TikTok ou converter.</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Main JavaScript App -->
+    <script src="app.js"></script>
+    
+    <!-- Register PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('[PWA] Service Worker registado com sucesso:', reg.scope))
+                    .catch(err => console.error('[PWA] Erro ao registar Service Worker:', err));
+            });
+        }
+    </script>
+</body>
+</html>

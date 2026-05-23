@@ -1,0 +1,22 @@
+{
+  "short_name": "BancoAnedotas",
+  "name": "Banco de Histórias e Anedotas Cartoon",
+  "description": "Grava as tuas anedotas por voz, transcreve-as e exporta-as diretamente em vídeo animado.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f19",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

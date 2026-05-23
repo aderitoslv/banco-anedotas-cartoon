@@ -1,0 +1,938 @@
+/* ==========================================
+   Design System & Base Styles
+   ========================================== */
+:root {
+    --bg-primary: #0b0f19;
+    --bg-secondary: #131a2e;
+    --bg-card: rgba(25, 33, 56, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-focus: #8b5cf6;
+    
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    --color-primary: #8b5cf6;       /* Violet */
+    --color-primary-hover: #7c3aed;
+    --color-secondary: #06b6d4;     /* Cyan */
+    --color-secondary-hover: #0891b2;
+    --color-success: #10b981;       /* Emerald */
+    --color-danger: #ef4444;        /* Rose */
+    
+    --font-ui: 'Outfit', sans-serif;
+    --font-comic: 'Fredoka', sans-serif;
+    
+    --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+    --glass-blur: blur(12px);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+}
+
+/* App Container Layout */
+.app-container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Header */
+.app-header {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(15, 23, 42, 0.6) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    box-shadow: var(--shadow-premium);
+    backdrop-filter: var(--glass-blur);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.logo-icon {
+    font-size: 2rem;
+}
+
+.logo-area h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #a78bfa, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge {
+    background-color: rgba(6, 182, 212, 0.15);
+    color: var(--color-secondary);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
+    letter-spacing: 0.5px;
+}
+
+.app-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Main Workspace Grid */
+.app-workspace {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .app-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   Left Column: Editor & Tabs
+   ========================================== */
+.editor-section {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-premium);
+    display: flex;
+    flex-direction: column;
+    height: 800px; /* Fixed height for scrollable content */
+    overflow: hidden;
+}
+
+.tabs-header {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(11, 15, 25, 0.5);
+    padding: 0.5rem 1rem 0 1rem;
+    gap: 0.5rem;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.2s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn:hover {
+    color: var(--text-main);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+    background-color: rgba(25, 33, 56, 0.4);
+}
+
+.tab-contents {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-title h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.section-help {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================
+   Dialogue Timeline UI
+   ========================================== */
+.dialogue-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dialogue-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.dialogue-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.dialogue-card.active-playing {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+.dialogue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dialogue-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.dialogue-number {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.dialogue-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.dialogue-text-container {
+    grid-column: span 3;
+}
+
+/* Form Controls */
+.form-control {
+    background-color: rgba(11, 15, 25, 0.7);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    width: 100%;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.form-control:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 50px;
+}
+
+/* ==========================================
+   Character Customizer UI
+   ========================================== */
+.characters-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.character-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.char-setup-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.char-avatar-preview-box {
+    width: 100px;
+    height: 100px;
+    border-radius: 12px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.char-avatar-canvas {
+    width: 90px;
+    height: 90px;
+}
+
+.char-fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.char-field-full {
+    grid-column: span 2;
+}
+
+.color-pickers-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.color-picker-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.color-picker-wrapper label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.form-control.color-picker {
+    padding: 0.2rem;
+    height: 38px;
+    cursor: pointer;
+}
+
+/* Sliders */
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.form-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.form-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.form-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* ==========================================
+   Buttons & General UI Elements
+   ========================================== */
+.btn {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.btn-close:hover {
+    color: var(--color-danger);
+}
+
+.info-card {
+    background-color: rgba(6, 182, 212, 0.05);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+}
+
+.info-card h4 {
+    color: var(--color-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.info-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* ==========================================
+   Right Column: Preview & Mobile Mockup
+   ========================================== */
+.preview-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Smartphone Mockup Frame */
+.mobile-frame-container {
+    perspective: 1000px;
+}
+
+.mobile-frame {
+    width: 340px;
+    height: 604px; /* 9:16 aspect ratio scaled */
+    background-color: #1e1e1e;
+    border-radius: 40px;
+    padding: 10px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 
+                0 0 0 3px rgba(255, 255, 255, 0.1),
+                0 0 20px 2px rgba(139, 92, 246, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.screen-notch {
+    width: 130px;
+    height: 18px;
+    background-color: #1e1e1e;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 0 0 15px 15px;
+    z-index: 100;
+}
+
+.screen-content {
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    border-radius: 32px;
+    overflow: hidden;
+    position: relative;
+}
+
+#preview-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* Overlays on top of the preview */
+.canvas-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.canvas-overlay:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.play-overlay-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+    transition: transform 0.2s;
+}
+
+.play-overlay-btn .play-icon {
+    font-size: 2rem;
+    margin-left: 5px; /* Alignment fix */
+}
+
+.canvas-overlay:hover .play-overlay-btn {
+    transform: scale(1.1);
+}
+
+/* Recording overlay */
+.export-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(11, 15, 25, 0.95);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.export-progress-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+}
+
+.export-progress-card h3 {
+    font-size: 1.2rem;
+    color: var(--text-main);
+}
+
+.export-progress-card p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Spinner Animation */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(139, 92, 246, 0.2);
+    border-top: 3px solid var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+    width: 0%;
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+#export-percent {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+/* Control Bar */
+.preview-controls {
+    display: flex;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 340px;
+}
+
+.preview-controls .btn {
+    flex: 1;
+}
+
+.export-notes {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 320px;
+}
+
+/* Settings Page styling */
+.settings-group {
+    margin-bottom: 1.25rem;
+}
+
+.settings-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+/* ==========================================
+   Voice Recorder & Story Bank Styles
+   ========================================== */
+.recording-status-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.recording-status-badge.active {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: var(--color-danger);
+    animation: micPulse 1.5s infinite alternate;
+}
+
+.recorder-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.recorder-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 1rem 0;
+    position: relative;
+    min-height: 100px;
+}
+
+.record-mic-btn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--color-primary) 0%, #a78bfa 100%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+}
+
+.record-mic-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.6);
+}
+
+.record-mic-btn:active {
+    transform: scale(0.95);
+}
+
+.record-mic-btn.recording {
+    background: linear-gradient(135deg, var(--color-danger) 0%, #f87171 100%);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 8px 24px rgba(239, 68, 68, 0.4);
+    animation: recordingBtnPulse 1.5s infinite;
+}
+
+.record-mic-btn .mic-icon {
+    font-size: 2.2rem;
+    color: white;
+}
+
+/* Voice Wave Bar Visualizer Animation */
+.voice-wave-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 50px;
+    width: 120px;
+    justify-content: center;
+}
+
+.voice-bar {
+    width: 6px;
+    height: 15px;
+    background-color: var(--color-secondary);
+    border-radius: 3px;
+    animation: waveAnimation 1.2s ease-in-out infinite;
+}
+
+.voice-bar:nth-child(2) { animation-delay: 0.15s; background-color: #06b6d4; }
+.voice-bar:nth-child(3) { animation-delay: 0.3s; background-color: #22d3ee; }
+.voice-bar:nth-child(4) { animation-delay: 0.45s; background-color: #a78bfa; }
+.voice-bar:nth-child(5) { animation-delay: 0.6s; background-color: #8b5cf6; }
+.voice-bar:nth-child(6) { animation-delay: 0.45s; background-color: #a78bfa; }
+.voice-bar:nth-child(7) { animation-delay: 0.3s; background-color: #22d3ee; }
+.voice-bar:nth-child(8) { animation-delay: 0.15s; background-color: #06b6d4; }
+
+@keyframes waveAnimation {
+    0%, 100% {
+        height: 8px;
+        transform: scaleY(1);
+    }
+    50% {
+        height: 45px;
+        transform: scaleY(1.2);
+    }
+}
+
+@keyframes recordingBtnPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7), 0 8px 24px rgba(239, 68, 68, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(239, 68, 68, 0), 0 8px 24px rgba(239, 68, 68, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 8px 24px rgba(239, 68, 68, 0.4);
+    }
+}
+
+@keyframes micPulse {
+    from { opacity: 0.6; box-shadow: 0 0 4px rgba(239, 68, 68, 0.2); }
+    to { opacity: 1; box-shadow: 0 0 12px rgba(239, 68, 68, 0.5); }
+}
+
+.transcript-textarea {
+    font-family: var(--font-ui);
+    line-height: 1.5;
+    background-color: rgba(11, 15, 25, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.recorder-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+}
+
+.section-divider {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+    margin: 2rem 0;
+}
+
+.db-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Joke Bank List Card designs */
+.joke-bank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
+/* Custom Scrollbar for Story Bank List */
+.joke-bank-list::-webkit-scrollbar {
+    width: 6px;
+}
+.joke-bank-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 3px;
+}
+.joke-bank-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+.joke-bank-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.joke-card {
+    background-color: rgba(25, 33, 56, 0.45);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.joke-card:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    background-color: rgba(25, 33, 56, 0.6);
+    transform: translateY(-1px);
+}
+
+.joke-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.joke-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.2px;
+}
+
+.joke-card-date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.joke-card-text {
+    font-size: 0.85rem;
+    color: rgba(248, 250, 252, 0.85);
+    line-height: 1.5;
+    background-color: rgba(11, 15, 25, 0.3);
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    max-height: 100px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.joke-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.empty-bank-message {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding: 2rem 1rem;
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.01);
+}
+
+/* Utility layout helpers */
+.mb-3 { margin-bottom: 1rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+.font-weight-bold { font-weight: 600; }
+
